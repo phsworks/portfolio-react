@@ -1,11 +1,11 @@
 .footer-container {
-  padding-top: 10px;
+  padding: 40px 0 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 30px;
-  height: 200px;
+  min-height: 200px;
   background-color: #0b121d;
 
 
@@ -25,7 +25,7 @@
 
 .logo-footer {
   img {
-    width: 230px;
+    width: 90px;
   }
   img:hover {
     cursor: pointer;
@@ -52,7 +52,7 @@
 
 @media (min-width: 600px) and (max-width: 1100px) {
   .footer-container {
-    padding-top: 10px;
+    padding: 40px 0 20px;
     gap: 50px;
   }
 
@@ -60,11 +60,11 @@
 
   .logo-footer {
     .footer-logo {
-      width: 250px;
+      width: 100px;
     }
   }
   .footer-container {
-    height: 150px;
+    min-height: 150px;
   }
 
   .footer-items {
@@ -91,18 +91,18 @@
 
 @media (min-width: 1100px) {
   .footer-container {
-    padding-top: 20px;
+    padding: 40px 0 20px;
     gap: 40px;
   }
 
   .logo-footer {
     .footer-logo {
-      width: 300px;
+      width: 110px;
     }
 
   }
   .footer-container {
-    height: 180px;
+    min-height: 180px;
   }
 
   .footer-items {
