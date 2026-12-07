@@ -8,6 +8,7 @@ import steve from "../assets/steve.webp"
 import trendgigant from "../assets/trendgigant.webp"
 import present from "../assets/present.webp"
 import webdev from "../assets/webdev.webp"
+import pietHein from "../assets/Piet-Hein-about.jpg"
 
 function AboutPage() {
   const [isVisible, setIsVisible] = useState(false);
@@ -112,6 +113,13 @@ function AboutPage() {
               <h3>{t("hboict")}</h3>
               <i>{t("hboictYear")}</i>
               <p>{t("hboictDescription")}</p>
+              <img
+                className="story-pictures"
+                width={120}
+                src={pietHein}
+                alt="Piet-Hein Schouten"
+                loading="lazy"
+              />
             </div>
           </div>
           <div class="timeline-middle">
