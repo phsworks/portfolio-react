@@ -25,7 +25,7 @@
 
 .logo-footer {
   img {
-    width: 160px;
+    width: 130px;
   }
   img:hover {
     cursor: pointer;
@@ -60,7 +60,7 @@
 
   .logo-footer {
     .footer-logo {
-      width: 180px;
+      width: 140px;
     }
   }
   .footer-container {
@@ -97,7 +97,7 @@
 
   .logo-footer {
     .footer-logo {
-      width: 200px;
+      width: 150px;
     }
 
   }

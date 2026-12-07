@@ -71,7 +71,7 @@ function Navbar() {
           <NavLink to="/">
             <img
               className="logo-mobile"
-              width={80}
+              width={62}
               src={mobilelogo}
               alt="logo"
               onClick={scrollUp}
