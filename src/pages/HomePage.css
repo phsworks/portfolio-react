@@ -18,6 +18,11 @@
     grid-column: 1 / -1;
   }
 
+  /* cards beside each other are uncovered one after the other */
+  .projects-featured > :nth-child(3) {
+    --delay: 150ms;
+  }
+
   .projects-featured h3 {
     font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   }
@@ -26,6 +31,14 @@
 @media (min-width: 1100px) {
   .projects-other {
     grid-template-columns: repeat(3, 1fr);
+
+    > :nth-child(3n + 2) {
+      --delay: 150ms;
+    }
+
+    > :nth-child(3n) {
+      --delay: 300ms;
+    }
   }
 
   /* lead project: text beside the image so it fits one screen */

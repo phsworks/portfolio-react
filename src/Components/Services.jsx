@@ -1,22 +1,13 @@
 import "./Services.css";
-import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useInView } from "../useInView";
 
 const services = ["ai", "websites", "webApps", "mobileApps"];
 
 function Services() {
   const { t } = useTranslation();
-  const listRef = useRef(null);
-  const [visible, setVisible] = useState(false);
-
   // the line draws itself each time the section scrolls into view
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      rootMargin: "0px 0px -20% 0px",
-    });
-    observer.observe(listRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const [listRef, visible] = useInView();
 
   return (
     <section id="services-section" className="section">
