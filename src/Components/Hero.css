@@ -1,197 +1,69 @@
-.hero-container {
-  background: var(--light--gradient)
-}
-
 .hero {
-  height: 1050px;
-  padding-left: 40px;
-  padding-top: 100px;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
   flex-direction: column;
-  gap: 20px;
-
-
-  .title {
-    font-size: 60px;
-    padding-bottom: 20px;
-  }
-
-
-  .iam {
-    font-size: 32px;
-    color: #ffffff;
-    font-weight: 700;
-  }
-
-  img {
-    rotate: 1.2deg;
-    border-radius: 38px;
-    border: 2px solid rgb(2, 42, 85);
-    height: auto;
-    box-shadow: rgba(61, 61, 61, 0.2) 0px 8px 24px;
-    margin-top: 10px;
-  }
-
-  img:hover {
-    transform: rotate(-2deg);
-    transition-duration: 300ms;
-    border: 2px solid #77bed2;
-  }
-
-  p {
-    width: 280px;
-    padding-top: 20px;
-    padding-bottom: 30px;
-  }
-
-  .info-buttons {
-    display: flex;
-    gap: 10px;
-
-  }
+  justify-content: space-between;
+  min-height: min(100svh, 500px + 40vw, 1000px);
+  padding-top: calc(var(--nav-height) + clamp(48px, 9vh, 104px));
+  text-align: center;
 }
 
-
-.connect-section {
+.hero-text {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
   flex-direction: column;
-  gap: 25px;
+  align-items: center;
+  padding: 0 var(--gutter);
 
-
-
-  .social-icons {
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-
-
-    img {
-      border: 1px solid #0763A5;
-      padding: 8px;
-      width: 42px;
-    }
-    img:hover {
-      cursor: pointer;
-      transform: scale(1.03);
-      box-shadow: #118edc21 0px 8px 24px;
-      border: 1px solid var(--accent);
-    }
+  h1 {
+    max-width: 1320px;
+    padding-bottom: 0.12em; /* room for descenders inside the clipped gradient */
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    word-spacing: 0.06em;
+    background: linear-gradient(to bottom, #ffffff 30%, #a9bdd3);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
 }
 
-.image-tablet {
-  display: none;
+.hero-label {
+  margin-bottom: 24px;
+  color: var(--sky);
+  font-weight: 500;
+  text-wrap: balance;
 }
 
-
-@media (min-width: 700px) and (max-width: 1100px) {
-  .hero {
-    height: 80vh;
-    flex-direction: row;
-    justify-content: space-around;
-    padding-left: 30px;
-    padding-top: 150px;
-    gap: 5vw;
-
-    .title {
-      font-size: 45px;
-    }
-
-    h1 {
-      padding-bottom: 10px;
-
-    }
-    .iam {
-      font-size: 26px;
-      margin-top: 500px;
-    }
-
-
-  }
-
-  .image-tablet {
-    display: block;
-    margin-right: 30px;
-    width: 350px;
-  }
-  .image-mobile {
-    display: none;
-  }
-  .connect-section {
-    flex-direction: column;
-    gap: 25px;
-
-  }
+.hero-sub {
+  max-width: 38em;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  text-wrap: balance;
 }
 
-
-@media (min-width: 1100px) {
-  .hero {
-    height: 90vh;
-    padding-left: 20px;
-    flex-direction: row;
-    justify-content:space-around;
-    padding-top: 175px;
-    gap: 6vw;
-
-    .title {
-      font-size: 60px;
-    }
-
-
-    h1 {
-      font-size: 62px;
-
-    }
-    .iam {
-      font-size: 30px;
-
-
-    }
-
-    p {
-      width: 500px;
-      padding-top: 10px;
-      font-size: 22px;
-    }
-
-    .info-buttons {
-      padding-top: 10px;
-    }
-  }
-
-  .image-tablet {
-    display: block;
-    margin-right: 20px;
-    width: 400px;
-
-
-  }
-  .image-mobile {
-    display: none;
-  }
-  .connect-section {
-    flex-direction: row;
-    gap: 15px;
-
-
-
-  }
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
 }
 
+.hero-base {
+  position: relative;
+  margin-top: clamp(72px, 11vh, 128px);
+  padding: clamp(48px, 6vw, 88px) var(--gutter) 56px;
+}
 
-
-
-
-
-
-
-
-
-
+.hero-tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px clamp(20px, 3.5vw, 48px);
+  max-width: 960px;
+  margin: 0 auto;
+  list-style: none;
+  color: var(--muted);
+  font-weight: 500;
+}

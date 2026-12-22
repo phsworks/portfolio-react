@@ -15,7 +15,7 @@ import docker from "../assets/docker.webp";
 import python from "../assets/python.webp";
 import neon from "../assets/neon.png";
 
-// tools without an icon show a short text in the card
+// tools without an icon show a short text instead
 const groups = [
   {
     key: "toolsFrontend",
@@ -59,33 +59,28 @@ function Skills() {
   const { t } = useTranslation();
 
   return (
-    <div className="skills">
-      <div className="skills-top">
-        <h2>Tools</h2>
-      </div>
-      {groups.map((group) => (
-        <div className="skill-group" key={group.key}>
-          <h3>{t(group.key)}</h3>
-          <div className="all-skills">
-            {group.tools.map((tool) => {
-              const name = tool.name;
-              return (
-                <div className="skill-container" key={tool.name}>
-                  <div className={`skill-card ${tool.icon ? "" : "skill-card-text"}`}>
-                    {tool.icon ? (
-                      <img loading="lazy" src={tool.icon} alt={name} />
-                    ) : (
-                      <span>{tool.short}</span>
-                    )}
-                  </div>
-                  <p>{name}</p>
-                </div>
-              );
-            })}
+    <section id="skills-section" className="section">
+      <h2>Tools</h2>
+      <div className="skill-groups">
+        {groups.map((group) => (
+          <div className="skill-group" key={group.key}>
+            <h3>{t(group.key)}</h3>
+            <ul>
+              {group.tools.map(({ name, icon, short }) => (
+                <li key={name}>
+                  {icon ? (
+                    <img loading="lazy" src={icon} alt="" width={32} height={32} />
+                  ) : (
+                    <span className="skill-short" aria-hidden="true">{short}</span>
+                  )}
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

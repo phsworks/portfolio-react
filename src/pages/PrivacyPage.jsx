@@ -1,4 +1,3 @@
-import React from "react";
 import "./PrivacyPage.css";
 
 const PrivacyPage = () => {
@@ -8,7 +7,7 @@ const PrivacyPage = () => {
 
       <p className="privacy-paragraph">
         This Privacy Policy outlines how PHS Development
-        ("we," "our," or "us") handles information related to the use of
+        (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) handles information related to the use of
         mobile applications. By using the App, you agree to the
         terms outlined in this policy.
       </p>
@@ -61,7 +60,7 @@ const PrivacyPage = () => {
         contact us at{" "}
         <a
           href="mailto:support@phsdevelopment.com"
-          className="text-blue-600 underline"
+          className="privacy-link"
         >
           support@phsdevelopment.com
         </a>

@@ -1,293 +1,47 @@
-.project-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 20px;
-  background: var(--light--gradient);
-  padding-left: 0px;
-  padding-bottom: 50px;
-  padding-top: 120px;
-}
+.project-page {
+  max-width: 1056px;
+  padding-top: calc(var(--nav-height) + clamp(32px, 5vw, 72px));
 
-.project-top {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 20px;
-
-  img {
-    background-image: url(../assets/abstractbackground.webp);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    animation: fadeIn 3s;
-    margin-bottom: 20px;
+  .tags {
+    margin-top: 16px;
   }
-
-
-
-  .technologies {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-
-    p {
-      background-image: linear-gradient(to right, #02609a, #77bfd2);
-      padding: 8px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
-
-    p:hover {
-      transform: scale(1.02);
-    }
-  }
-}
-
-.project-details {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 40px;
-  background-color: transparent;
-}
-
-.project-method {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 20px;
-  background-color: transparent;
 
   h2 {
-    padding-left: 10px;
+    margin-top: 48px;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
   }
 
   p {
-    width: 330px;
-    text-align: left;
-    padding-bottom: 10px;
-    padding-left: 10px;
-
+    max-width: 40em;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 1.125rem;
+    overflow-wrap: anywhere; /* long URLs in descriptions */
   }
 
-  .project-buttons {
-    width: 350px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding-right: 30px;
-  }
-}
-
-.video {
-  iframe, video {
-    width: 320px;
-    height: 220px;
-    box-shadow: rgba(36, 36, 36, 0.35) 0px 5px 15px;
-    background-color: #000000;
-    padding: 5px;
-    border-radius: 10px;
-  }
-
-  /* self-hosted videos can be portrait, so size by height instead of a fixed box */
-  video {
-    width: auto !important;
-    max-width: 100%;
-    height: 480px !important;
-  }
-
-}
-
-@media (min-width: 700px) and (max-width: 1100px) {
-  .project-container {
-    align-items: flex-start;
-    padding-left: 8.5vw;
-    gap: 20px;
-    padding-bottom: 80px;
-  }
-  h1 {
-    font-size: 35px;
-  }
-
-  .project-top {
-    align-items: flex-start;
-    padding-top: 20px;
-
-    img {
-      width: 500px;
-    }
-    .technologies {
-      p {
-        padding: 8px;
-        font-size: 17px;
-        width: 150px;
-        text-align: center;
-      }
-    }
-  }
-
-  .project-details {
-    flex-direction: column;
-    gap: 2vh;
-  }
-
-  .project-method {
-    gap: 5px;
-
-    h2 {
-      padding-left: 0px;
-    }
-
-    p {
-      width: 700px;
-      padding-right: 0px;
-      padding-left: 0px;
-    }
-
-    .project-buttons {
-      width: 500px;
-      display: flex;
-      justify-content: flex-start;
-    }
-  }
-
-  .video {
-    margin-top: 20px;
-    iframe {
-      width: 700px;
-      height: 500px;
-    }
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 56px;
+    border: none;
+    border-radius: 12px;
+    background: #000000;
   }
 }
 
-@media (min-width: 1100px) {
-  .project-container {
-    align-items: flex-start;
-    padding-left: 9vw;
-    gap: 20px;
-    padding-bottom: 80px;
-  }
-  h1 {
-    font-size: 50px;
-  }
-
-  .project-top {
-    align-items: flex-start;
-    padding-top: 20px;
-
-    img {
-      width: 750px;
-    }
-    .technologies {
-      p {
-        padding: 8px;
-        font-size: 20px;
-        width: 200px;
-        text-align: center;
-      }
-    }
-  }
-
-  .project-details {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4vw;
-  }
-
-  .project-method {
-    gap: 10px;
-    h2 {
-    padding-right: 10px;
-    padding-left: 0px;
-  }
-
-  p {
-    width: 800px;
-    padding-bottom: 10px;
-    padding-left: 0px;
-    padding-right: 0px;
-  }
-
-    .project-buttons {
-      width: 490px;
-      gap: 25px;
-      display: flex;
-      justify-content: flex-start;
-    }
-  }
-
-  .video {
-    margin-top: 20px;
-    margin-bottom: 30px;
-    iframe {
-      width: 850px;
-      height: 500px;
-    }
-  }
+.project-hero {
+  display: block;
+  width: 100%;
+  margin-top: 32px;
+  border-radius: 12px;
+  /* most mockups are transparent and need this backdrop */
+  background: url(../assets/abstractbackground.webp) center / cover;
 }
 
-
-@keyframes fadeIn {
-  0% { opacity: 0;}
-  100% { opacity: 1;}
-}
-/* fixed global button widths are too narrow for translated labels */
 .project-buttons {
-  .primary-button,
-  .secondary-button,
-  .github-button {
-    width: auto;
-    min-width: 140px;
-    height: 44px;
-    padding: 10px 20px;
-    white-space: nowrap;
-  }
-}
-
-.project-method .project-buttons {
-  width: auto;
-  max-width: 100%;
-}
-
-/* phones: one shared 20px gutter so text, buttons and video line up */
-@media (max-width: 699px) {
-  .project-details {
-    width: 100%;
-    padding: 0 20px;
-    box-sizing: border-box;
-  }
-
-  .project-method {
-    width: 100%;
-
-    h2,
-    p {
-      width: auto;
-      padding-left: 0;
-      overflow-wrap: anywhere; /* long URLs in descriptions */
-    }
-
-    .project-buttons {
-      justify-content: flex-start;
-      padding-right: 0;
-    }
-  }
-
-  .video {
-    width: 100%;
-
-    iframe {
-      width: 100%;
-      box-sizing: border-box;
-    }
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
 }

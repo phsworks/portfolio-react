@@ -1,122 +1,94 @@
 import "./Contact.css";
 import { useState } from "react";
-import mail from "../assets/mail.svg"
-import map from "../assets/map.svg"
+import mail from "../assets/mail.svg";
+import map from "../assets/map.svg";
 import { useTranslation } from "react-i18next";
 
 function Contact() {
-  const { t } = useTranslation();
-
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
-  const [number, setNumber] = useState("");
-  const [message, setMessage] = useState("");
+  const { t, i18n } = useTranslation();
+  // translation key, or the error text the form service returned
   const [result, setResult] = useState("");
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult(t("formSending"));
-    const formData = new FormData(event.target);
+    const form = event.target;
+    setResult("formSending");
+    const formData = new FormData(form);
 
     formData.append("access_key", "3528c7e8-626a-4414-8c64-28210efa7ae3");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
 
-    const data = await response.json();
-
-    if (data.success) {
-      setResult(t("formSuccess"));
-      event.target.reset();
-    } else {
-      console.log("Error", data);
-      setResult(data.message);
+      if (data.success) {
+        setResult("formSuccess");
+        form.reset();
+      } else {
+        console.log("Error", data);
+        setResult(data.message || "formError");
+      }
+    } catch (error) {
+      console.log("Error", error);
+      setResult("formError");
     }
   };
 
   return (
-    <div className="contact-container">
-      <div className="contact-info">
-        <div className="contact-method">
-          <div className="contact-icon">
-            <img src={mail} alt="mail" />
+    <section id="contact-section" className="section contact">
+      <div>
+        <h2>{t("startProject")}</h2>
+        <p className="contact-text">{t("contactText")}</p>
+        <dl className="contact-info">
+          <div>
+            <dt>
+              <img src={mail} alt="" width={24} height={24} />
+              {t("email")}
+            </dt>
+            <dd>
+              <a href="mailto:piethein@phsdevelopment.nl">piethein@phsdevelopment.nl</a>
+            </dd>
           </div>
-          <div className="contact-text">
-            <p>{t("email")}</p>
-            <p>
-              <b>piethein@phsdevelopment.nl</b>
-            </p>
+          <div>
+            <dt>
+              <img src={map} alt="" width={24} height={24} />
+              {t("address")}
+            </dt>
+            <dd>{t("countryCity")}</dd>
           </div>
-        </div>
-        <div className="contact-method">
-          <div className="contact-icon">
-            <img src={map} alt="map" />
-          </div>
-          <div className="contact-text">
-            <p>{t("address")}</p>
-            <p>
-              <b>{t("countryCity")}</b>
-            </p>
-          </div>
-        </div>
+        </dl>
       </div>
-      <div className="form-section">
-        <div className="form-intro">
-          <h3>{t("workTogether")}</h3>
-          <p>{t("workTogetherText")}</p>
-        </div>
-        <div className="form">
-          <form onSubmit={onSubmit} className="contact-form">
-            <input
-              type="hidden"
-              name="access_key"
-              value="3528c7e8-626a-4414-8c64-28210efa7ae3"
-            />
-            <input
-              placeholder={t("fullName")}
-              type="text"
-              name="First name"
-              required
-              onChange={(e) => setFirstName(e.target.value)}
-            />
-            <input
-              placeholder={t("email")}
-              type="email"
-              name="Email"
-              required
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <input
-              placeholder={t("companyOptional")}
-              type="text"
-              name="Company"
-              onChange={(e) => setCompany(e.target.value)}
-            />
-            <input
-              placeholder={t("phoneOptional")}
-              type="tel"
-              name="Phone number"
-              onChange={(e) => setNumber(e.target.value)}
-            />
-            <textarea
-              placeholder={t("message")}
-              type="text"
-              name="Message"
-              onChange={(e) => setMessage(e.target.value)}
-              required
-            ></textarea>
-
-            <button className="primary-button" type="submit">
-              {t("sendMessage")}
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
+      <form onSubmit={onSubmit} className="contact-form">
+        <input type="hidden" name="access_key" value="3528c7e8-626a-4414-8c64-28210efa7ae3" />
+        <label>
+          {t("fullName")}
+          <input type="text" name="First name" autoComplete="name" required />
+        </label>
+        <label>
+          {t("email")}
+          <input type="email" name="Email" autoComplete="email" required />
+        </label>
+        <label>
+          {t("companyOptional")}
+          <input type="text" name="Company" autoComplete="organization" />
+        </label>
+        <label>
+          {t("phoneOptional")}
+          <input type="tel" name="Phone number" autoComplete="tel" />
+        </label>
+        <label className="contact-message">
+          {t("message")}
+          <textarea name="Message" rows={5} required></textarea>
+        </label>
+        <button className="primary-button" type="submit" disabled={result === "formSending"}>
+          {t("sendMessage")}
+        </button>
+        <p className="contact-result" role="status">{i18n.exists(result) ? t(result) : result}</p>
+      </form>
+    </section>
   );
 }
 

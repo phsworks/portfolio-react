@@ -1,10 +1,7 @@
-
-
 .privacy-container {
   max-width: 768px;
   margin: 0 auto;
-  padding: 100px 50px 100px 50px;
-  color: 'white';
+  padding: calc(var(--nav-height) + 24px) var(--gutter) 100px;
   line-height: 1.6;
 }
 
@@ -27,7 +24,7 @@
 }
 
 .privacy-link {
-  color: #2563eb;
+  color: var(--sky);
   text-decoration: underline;
 }
 
@@ -38,9 +35,5 @@
 
   .privacy-subtitle {
     font-size: 1.25rem;
-  }
-
-  .privacy-container {
-    padding: 1.5rem 1rem;
   }
 }

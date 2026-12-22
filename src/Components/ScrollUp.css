@@ -1,0 +1,18 @@
+.scroll-up {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.scroll-up:hover {
+  border-color: var(--sky);
+}
