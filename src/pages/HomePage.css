@@ -1,81 +1,51 @@
-#projects-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 60px;
-  padding-bottom: 60px;
-  gap: 20px;
-  text-align: center;
-  background: var(--light--gradient);
-}
-
 .projects {
   display: grid;
-  padding-top: 30px;
-  grid-template-columns: repeat(1, 1fr);
-  grid-column-gap: 0px;
-  grid-row-gap: 40px;
+  gap: 48px 32px;
+  margin-top: 40px;
 }
 
-.scroll-up {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 999;
-
-  button {
-    outline: none;
-    border: none;
-    background-color: transparent;
-    border: 2px solid var(--primary--color);
-    border-radius: 50%;
-    padding: 5px 5px 2px 5px;
-    font-size: 15px;
-    transition: opacity 0.3s ease-in-out;
-
-    img {
-      opacity: 80%;
-    }
-  }
-  button:hover {
-    cursor: pointer;
-    transform: scale(1.02);
-  }
+.more-projects {
+  margin-top: clamp(72px, 9vw, 112px);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
 }
 
-@media (min-width: 700px) and (max-width: 1100px) {
-  #projects-section {
-    padding-top: 90px;
-    padding-bottom: 90px;
-  }
-
+@media (min-width: 700px) {
   .projects {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-column-gap: 10px;
-    grid-row-gap: 50px;
   }
-}
 
-.scroll-up {
-  button {
-    img {
-      width: 25px;
-    }
+  .projects-featured > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* cards beside each other are uncovered one after the other */
+  .projects-featured > :nth-child(3) {
+    --delay: 150ms;
+  }
+
+  .projects-featured h3 {
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
   }
 }
 
 @media (min-width: 1100px) {
-  #projects-section {
-    padding: 90px 60px 90px 60px;
+  .projects-other {
+    grid-template-columns: repeat(3, 1fr);
 
+    > :nth-child(3n + 2) {
+      --delay: 150ms;
+    }
+
+    > :nth-child(3n) {
+      --delay: 300ms;
+    }
   }
 
-  .projects {
-    grid-template-columns: repeat(2, 1fr);
-    grid-column-gap: 40px;
-    grid-row-gap: 70px;
-    align-items: start;
+  /* lead project: text beside the image so it fits one screen */
+  .projects-featured > :first-child {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+    gap: 48px;
   }
 }
-

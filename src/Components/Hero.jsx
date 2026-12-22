@@ -1,98 +1,37 @@
-import React from "react";
 import "./Hero.css";
-import Piet from "../assets/Piet-Hein.webp";
-import { NavLink } from "react-router-dom";
-import github from "../assets/GithubLogo.webp";
-import linkedin from "../assets/linkedin.webp";
-import instagram from "../assets/instagram.webp";
-import youtube from "../assets/youtube.webp";
+import { HashLink as Link } from "react-router-hash-link";
+import Arc from "./Arc";
 import { useTranslation } from "react-i18next";
+
+const technologies = ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "MongoDB", "Docker"];
 
 function Hero() {
   const { t } = useTranslation();
 
-  const cvDownload = () => {
-    window.location.href =
-      "https://drive.google.com/file/d/1_g-SszAD23KJtgUVucaUa7-W6dWuMlhG/view?usp=sharing";
-  };
-
-  const scrollUp = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <div className="hero-container">
-      <div className="hero">
-        <div className="personal-info">
-          <div className="intro">
-            <span className="iam">{t("iamPietHein")}</span>
-            <h1 className="title">
-              {t("heroTitle1")} <br></br> {t("heroTitle2")}
-            </h1>
-          </div>
-
-          <img
-            className="image-mobile"
-            width={290}
-            src={Piet}
-            alt="piet-hein"
-            fetchPriority="high"
-          />
-          <p>{t("personalStatement")}</p>
-          <div className="connect-section">
-            <div className="info-buttons">
-              <button onClick={cvDownload} className="secondary-button">
-                {t("downloadCv")}
-                <span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="13"
-                    viewBox="0 0 20 22"
-                  >
-                    <path
-                      fill="#0072ba"
-                      d="M12 2a1 1 0 0 1 1 1v10.586l2.293-2.293a1 1 0 0 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 13.586V3a1 1 0 0 1 1-1M5 17a1 1 0 0 1 1 1v2h12v-2a1 1 0 1 1 2 0v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1"
-                    />
-                  </svg>
-                </span>
-              </button>
-              <button className="primary-button">
-                <NavLink onClick={scrollUp} to="/aboutme">
-                  {t("About")}
-                </NavLink>
-              </button>
-            </div>
-            <div className="social-icons">
-              <a href="https://github.com/phsworks?tab=repositories">
-                <img src={github} alt="github-logo" />
-              </a>
-              <a href="https://www.linkedin.com/in/piethein-schouten/">
-                <img src={linkedin} alt="linkedin-logo" />
-              </a>
-              <a href="https://www.youtube.com/channel/UCEIjn71x-ahkmjvUxYURz-w">
-                <img src={youtube} alt="youtube-logo" />
-              </a>
-              <a href="https://www.instagram.com/phsdevelopment/">
-                <img src={instagram} alt="instagram-logo" />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="personal-picture">
-          <img
-            className="image-tablet"
-            width={330}
-            src={Piet}
-            alt="piet-hein"
-            fetchPriority="high"
-          />
+    <section className="hero arc-stage">
+      <div className="hero-text">
+        <p className="hero-label">{t("heroLabel")}</p>
+        <h1>{t("heroTitle")}</h1>
+        <p className="hero-sub">{t("heroText")}</p>
+        <div className="hero-buttons">
+          <Link className="primary-button" to="/#contact-section">
+            {t("startProject")}
+          </Link>
+          <Link className="secondary-button" to="/#projects-section">
+            {t("viewProjects")}
+          </Link>
         </div>
       </div>
-    </div>
+      <div className="hero-base">
+        <Arc />
+        <ul className="hero-tech" aria-label={t("technologies")}>
+          {technologies.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

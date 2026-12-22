@@ -1,0 +1,38 @@
+.has-cursor-ring,
+.has-cursor-ring * {
+  cursor: none !important;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--sky);
+  border-radius: 50%;
+  background: rgb(111 195 227 / 0.25);
+  /* dark edge keeps it visible on light project images */
+  box-shadow: 0 0 0 1px rgb(7 9 15 / 0.6), 0 0 18px rgb(111 195 227 / 0.45);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: width 220ms ease-out, height 220ms ease-out, background-color 220ms ease-out;
+}
+
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.cursor-ring.is-small {
+  width: 16px;
+  height: 16px;
+  background: rgb(111 195 227 / 0.5);
+}
+
+.cursor-ring.is-large {
+  width: 56px;
+  height: 56px;
+  background: rgb(111 195 227 / 0.16);
+}

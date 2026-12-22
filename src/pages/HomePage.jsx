@@ -1,65 +1,43 @@
 import ProjectCard from "../Components/ProjectCard";
 import projects from "../Data/projects.json";
 import Hero from "../Components/Hero";
+import Services from "../Components/Services";
 import Skills from "../Components/Skills";
 import Contact from "../Components/Contact";
-import { useEffect, useState } from "react";
-import scrollUpArrow from "../assets/arrowUp.svg"
+import CursorRing from "../Components/CursorRing";
+import ScrollUp from "../Components/ScrollUp";
 import "./HomePage.css";
 import { useTranslation } from "react-i18next";
 
+const featuredTitles = ["BookHub", "Readify", "Quotely"];
+const featured = projects.filter((project) => featuredTitles.includes(project.title));
+const others = projects.filter((project) => !featuredTitles.includes(project.title));
 
 function HomePage() {
-  const [isVisible, setIsVisible] = useState(false);
   const { t } = useTranslation();
-
-  const scrollUp = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
 
   return (
     <>
-      <div className="hero-section">
-        <Hero />
-      </div>
-      {isVisible && (
-        <div className="scroll-up">
-          <button onClick={scrollUp}>
-            <img loading="lazy" src={scrollUpArrow} alt="scroll-up-icon" />
-          </button>
-        </div>
-      )}
-      <div id="projects-section">
+      <Hero />
+      <CursorRing />
+      <ScrollUp />
+      <Services />
+      <section id="projects-section" className="section">
         <h2>{t("projects")}</h2>
-        <div className="projects">
-          {projects.map((project) => (
+        <div className="projects projects-featured">
+          {featured.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
-      </div>
-      <div id="skills-section">
-        <Skills />
-      </div>
-
-      <div id="contact-section">
-        <Contact />
-      </div>
+        <h2 className="more-projects">{t("moreProjects")}</h2>
+        <div className="projects projects-other">
+          {others.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+      <Skills />
+      <Contact />
     </>
   );
 }

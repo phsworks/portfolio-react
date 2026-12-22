@@ -17,7 +17,7 @@ const LanguageSwitcher = () => {
         const isActive = i18n.resolvedLanguage === code;
         return (
           <Fragment key={code}>
-            {index > 0 && <span aria-hidden="true">|</span>}
+            {index > 0 && <span aria-hidden="true">/</span>}
             <button
               className={isActive ? "active" : ""}
               onClick={() => !isActive && i18n.changeLanguage(code)}

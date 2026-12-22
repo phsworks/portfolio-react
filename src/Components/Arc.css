@@ -1,0 +1,61 @@
+.arc-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* grid, brightest near the arc and faded towards every edge */
+.arc-stage::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  translate: calc(var(--shift-x, 0) * -28px) calc(var(--shift-y, 0) * -28px);
+  transition: translate 500ms ease-out;
+  background-image: linear-gradient(to right, rgb(111 195 227 / 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(111 195 227 / 0.13) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center bottom;
+  mask-image: radial-gradient(ellipse 60% 65% at 50% 78%, #000 0%, transparent 100%);
+}
+
+/* lets the grid and the glow run out into the next section */
+.arc-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+.arc {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: max(100%, 760px);
+  aspect-ratio: 1600 / 480;
+  /* the crest sits at one third of the viewBox */
+  transform: translate(-50%, -33.33%);
+  mask-image: linear-gradient(to right, transparent 4%, #000 35%, #000 65%, transparent 96%);
+  translate: calc(var(--shift-x, 0) * -12px) calc(var(--shift-y, 0) * -12px);
+  transition: translate 500ms ease-out;
+  animation: draw-arc 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.arc > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes draw-arc {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

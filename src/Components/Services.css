@@ -1,0 +1,129 @@
+/* one line with a node per service: vertical on small screens, horizontal on wide ones */
+.services {
+  --draw: 1800ms;
+  position: relative;
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+  padding-left: 36px;
+}
+
+.services-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 3px;
+  background: var(--line);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &::before {
+    background: linear-gradient(to bottom, var(--blue), var(--sky));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  /* the light at the tip of the line */
+  &::after {
+    inset: 0 -10px -12px;
+    background: radial-gradient(12px 12px at 50% calc(100% - 12px), #ffffff, var(--sky) 35%, transparent);
+    opacity: 0;
+  }
+}
+
+.service {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -36px;
+    box-sizing: border-box;
+    width: 13px;
+    height: 13px;
+    border: 3px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  }
+
+  p {
+    max-width: 30em;
+    margin-top: 12px;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+}
+
+.services.is-visible {
+  .services-line::before {
+    transform: none;
+    transition: transform var(--draw) linear;
+  }
+
+  .services-line::after {
+    animation: services-tip var(--draw) linear;
+  }
+
+  .service::before {
+    border-color: var(--sky);
+    box-shadow: 0 0 16px 2px rgb(111 195 227 / 0.6);
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+    transition-delay: calc(var(--draw) * var(--step));
+  }
+}
+
+@keyframes services-tip {
+  from {
+    transform: translate(var(--tip-from, 0, -100%));
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    padding: 44px 0 0;
+  }
+
+  .services-line {
+    --tip-from: -100%, 0;
+    inset: 5px 0 auto;
+    width: auto;
+    height: 3px;
+
+    &::before {
+      background: var(--logo-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    &::after {
+      inset: -10px -12px -10px 0;
+      background: radial-gradient(12px 12px at calc(100% - 12px) 50%, #ffffff, var(--sky) 35%, transparent);
+    }
+  }
+
+  .service::before {
+    top: -44px;
+    left: 0;
+  }
+}

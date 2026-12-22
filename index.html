@@ -4,48 +4,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090F" />
   <meta id="meta-description" name="description"
-    content="Full-stack developer uit Amsterdam. Ik bouw web-apps, mobiele apps en tools, van idee tot live product." />
+    content="Full-stack webdevelopment en AI uit Amsterdam. Websites, webapps en mobiele apps met slimme AI-toepassingen." />
   <meta id="meta-keywords" name="keywords"
-    content="softwareontwikkeling, digitale oplossingen, phs development" />
-  <meta id="meta-author" name="author" content="phs development" />
+    content="full-stack webdevelopment, websites, webapps, mobiele apps, AI-toepassingen, phs development" />
+  <meta name="author" content="PHS Development" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/android-chrome-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 
-  <title id="page-title">Piet-Hein Schouten | Full-stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" />
+
+  <title id="page-title">PHS Development | Webdevelopment en AI Amsterdam</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.phsdevelopment.nl/#organization",
+          "name": "PHS Development",
+          "url": "https://www.phsdevelopment.nl",
+          "founder": { "@id": "https://www.phsdevelopment.nl/aboutme#person" },
+          "sameAs": [
+            "https://www.instagram.com/phsdevelopment/",
+            "https://github.com/phsworks"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.phsdevelopment.nl/aboutme#person",
+          "name": "Piet-Hein Schouten",
+          "url": "https://www.phsdevelopment.nl/aboutme",
+          "jobTitle": "Full-stack Web Developer",
+          "worksFor": { "@id": "https://www.phsdevelopment.nl/#organization" },
+          "knowsAbout": ["Full-stack web development", "Web apps", "Mobile apps", "AI integration"],
+          "sameAs": ["https://www.linkedin.com/in/piethein-schouten/"]
+        }
+      ]
+    }
+  </script>
   <script type="module" src="/src/main.jsx"></script>
 </head>
 
 <body>
   <div id="root"></div>
   <script>
-    // older visits may have stored e.g. "en-US"
-    const stored = (localStorage.getItem('i18nextLng') || 'nl').slice(0, 2);
-    const language = stored === 'en' ? 'en' : 'nl';
-    document.documentElement.lang = language;
-
     const metaTags = {
       nl: {
-        description: "Full-stack developer uit Amsterdam. Ik bouw web-apps, mobiele apps en tools, van idee tot live product.",
-        keywords: "softwareontwikkeling, digitale oplossingen, phs development",
-        author: "phs development",
-        title: "Piet-Hein Schouten | Full-stack Developer"
+        keywords: "full-stack webdevelopment, websites, webapps, mobiele apps, AI-toepassingen, phs development",
+        home: {
+          title: "PHS Development | Webdevelopment en AI Amsterdam",
+          description: "Full-stack webdevelopment en AI uit Amsterdam. Websites, webapps en mobiele apps met slimme AI-toepassingen."
+        },
+        about: {
+          title: "Piet-Hein Schouten | Full-stack Webdeveloper",
+          description: "Piet-Hein Schouten is full-stack webdeveloper in Amsterdam en de maker achter PHS Development."
+        }
       },
       en: {
-        description: "Full-stack developer from Amsterdam. I build web apps, mobile apps and tools, from idea to live product.",
-        keywords: "software development, digital solutions, phs development",
-        author: "phs development",
-        title: "Piet-Hein Schouten | Full-stack Developer"
+        keywords: "full-stack web development, websites, web apps, mobile apps, AI solutions, phs development",
+        home: {
+          title: "PHS Development | Web Development and AI Amsterdam",
+          description: "Full-stack web development and AI from Amsterdam. Websites, web apps and mobile apps with smart AI features."
+        },
+        about: {
+          title: "Piet-Hein Schouten | Full-stack Web Developer",
+          description: "Piet-Hein Schouten is a full-stack web developer in Amsterdam and the maker behind PHS Development."
+        }
       }
     };
 
-    document.getElementById('meta-description').setAttribute('content', metaTags[language].description);
-    document.getElementById('meta-keywords').setAttribute('content', metaTags[language].keywords);
-    document.getElementById('meta-author').setAttribute('content', metaTags[language].author);
-    document.getElementById('page-title').textContent = metaTags[language].title;
+    // also called from App.jsx on navigation and language change
+    window.updateMeta = (language, pathname, projectTitle) => {
+      const tags = metaTags[language];
+      const page = pathname.startsWith('/aboutme') ? tags.about : tags.home;
+      document.documentElement.lang = language;
+      document.title = projectTitle ? `${projectTitle} | PHS Development` : page.title;
+      document.getElementById('meta-description').setAttribute('content', page.description);
+      document.getElementById('meta-keywords').setAttribute('content', tags.keywords);
+    };
+
+    // older visits may have stored e.g. "en-US"
+    const stored = (localStorage.getItem('i18nextLng') || 'nl').slice(0, 2);
+    window.updateMeta(stored === 'en' ? 'en' : 'nl', location.pathname);
   </script>
 </body>
 
